@@ -37,14 +37,14 @@ if(form){
 // Policy Notice Modal: show ONLY on home/lander pages and once per session.
 (function(){
   const path = window.location.pathname;
-  // Show on index.html, lander.html, or root path
-  const isTargetPage = /(^\/$|index\.html$|lander\.html$)/.test(path);
+  // Show only on lander.html
+  const isTargetPage = /lander\.html$/.test(path);
   if(!isTargetPage) return;
 
   const bd = document.createElement('div');
   bd.className = 'modal-backdrop';
   bd.innerHTML = `
-    <div class="modal">
+    <div class="modal" style="background-color: #0f172a; color: #e5e7eb; border: 1px solid #1f2937;">
       <h3>Policy Notice</h3>
       <p>By continuing to use this site, you agree to our terms and privacy policy. This notice is for informational purposes.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
